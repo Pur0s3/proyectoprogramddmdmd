@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluar - RubriClass</title>
+    <link rel="stylesheet" href="css/er.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🎓</div>
+                <h1>RubriClass</h1>
+            </div>
+
+            <nav>
+                <a href="Index.html" class="menu"><span>⌂</span>Inicio</a>
+                <a href="CRC.html" class="menu"><span>⊕</span>Crear rúbrica</a>
+                <a href="ER.html" class="menu activo"><span>✓</span>Evaluar</a>
+                <a href="MyR.html" class="menu"><span>▥</span>Resultados</a>
+                <a href="F.html" class="menu"><span>♟</span>Alumnos</a>
+            </nav>
+
+            <div class="decoracion">🎓</div>
+        </aside>
+
+        <main class="contenido">
+            <header class="encabezado">
+                <div>
+                    <h2>Evaluar</h2>
+                    <p>Selecciona el nivel correspondiente para cada criterio.</p>
+                </div>
+
+                <button class="btn-finalizar" onclick="finalizarEvaluacion()">✓ Finalizar evaluación</button>
+            </header>
+
+            <section class="informacion">
+                <div>
+                    <span class="etiqueta">RÚBRICA</span>
+                    <h3>Evaluación de proyecto</h3>
+                    <p>Materia: Programación</p>
+                </div>
+
+                <div class="alumno">
+                    <label for="alumno">Alumno</label>
+                    <input type="text" id="alumno" placeholder="Nombre del alumno">
+                </div>
+            </section>
+
+            <section class="rubrica">
+                <div class="titulo-rubrica">
+                    <div>
+                        <h3>★ Evaluación</h3>
+                        <p>Selecciona una opción en cada criterio.</p>
+                    </div>
+
+                    <div class="contador">
+                        <span id="total">0</span> / 20 pts
+                    </div>
+                </div>
+
+                <div class="tabla-evaluacion">
+                    <div class="encabezado-tabla">
+                        <div class="criterio-titulo">Criterio</div>
+                        <div>Excelente<small>5 pts</small></div>
+                        <div>Bueno<small>4 pts</small></div>
+                        <div>Regular<small>3 pts</small></div>
+                        <div>Insuficiente<small>2 pts</small></div>
+                        <div>Deficiente<small>1 pt</small></div>
+                    </div>
+
+                    <div class="fila">
+                        <div class="nombre-criterio">
+                            Contenido
+                            <small>Calidad de la información</small>
+                        </div>
+
+                        <label class="opcion">
+                            <input type="radio" name="contenido" value="5">
+                            <span>5 pts</span>
+                        </label>
+
+                        <label class="opcion">
+                            <input type="radio" name="contenido" value="4">
+                            <span>4 pts</span>
+                        </label>
+
+                        <label class="opcion">
+                            <input type="radio" name="contenido" value="3">
+                            <span>3 pts</span>
+                        </label>
+
+                        <label class="opcion">
+                            <input type="radio" name="contenido" value="2">
+                            <span>2 pts</span>
+                        </label>
+                        <label class="opcion">
+                        <input type="radio" name="contenido" value="1">
+                        <span>1 pt</span>
+                        </label>
+                    </div>
+
+                    <div class="fila">
+                        <div class="nombre-criterio">
+                            Organización
+                            <small>Orden y estructura</small>
+                        </div>
+
+                        <label class="opcion">
+                            <input type="radio" name="organizacion" value="5">
+                            <span>5 pts</span>
+                        </label>
+
+                        <label class="opcion">
+                            <input type="radio" name="organizacion" value="4">
+                            <span>4 pts</span>
+                        </label>
+
+                        <label class="opcion">
+                            <input type="radio" name="organizacion" value="3">
+                            <span>3 pts</span>
+                        </label>
+
+                        <label class="opcion">
+                            <input type="radio" name="organizacion" value="2">
+                            <span>2 pts</span>
+                        </label>
+                        <label class="opcion">
+                        <input type="radio" name="organizacion" value="1">
+                        <span>1 pts</span>
+                        </label>
+                    </div>
+
+                    <div class="fila">
+                        <div class="nombre-criterio">
+                            Presentación
+                            <small>Claridad y apariencia</small>
+                        </div>
+
+                        <label class="opcion">
+                            <input type="radio" name="presentacion" value="5">
+                            <span>5 pts</span>
+                        </label>
+
+                        <label class="opcion">
+                            <input type="radio" name="presentacion" value="4">
+                            <span>4 pts</span>
+                        </label>
+
+                        <label class="opcion">
+                            <input type="radio" name="presentacion" value="3">
+                            <span>3 pts</span>
+                        </label>
+
+                        <label class="opcion">
+                            <input type="radio" name="presentacion" value="2">
+                            <span>2 pts</span>
+                        </label>
+                        <label class="opcion">
+                        <input type="radio" name="presentacion" value="1">
+                        <span>1 pts</span>
+                        </label>
+                    </div>
+
+                    <div class="fila">
+                        <div class="nombre-criterio">
+                            Creatividad
+                            <small>Originalidad del trabajo</small>
+                        </div>
+
+                        <label class="opcion">
+                            <input type="radio" name="creatividad" value="5">
+                            <span>5 pts</span>
+                        </label>
+
+                        <label class="opcion">
+                            <input type="radio" name="creatividad" value="4">
+                            <span>4 pts</span>
+                        </label>
+
+                        <label class="opcion">
+                            <input type="radio" name="creatividad" value="3">
+                            <span>3 pts</span>
+                        </label>
+
+                        <label class="opcion">
+                            <input type="radio" name="creatividad" value="2">
+                            <span>2 pts</span>
+                        </label>
+                        <label class="opcion">
+                        <input type="radio" name="creatividad" value="1">
+                        <span>1 pts</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <section class="resultado">
+                <div>
+                    <span>Resultado actual</span>
+                    <strong><span id="resultado">0</span> / 20 puntos</strong>
+                </div>
+
+                <div class="barra">
+                    <div id="progreso"></div>
+                </div>
+            </section>
+
+            <div class="acciones">
+                <button class="btn-limpiar" onclick="limpiarEvaluacion()">↺ Reiniciar</button>
+                <button class="btn-finalizar" onclick="finalizarEvaluacion()">✓ Guardar evaluación</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/ER.js"></script>
+</body>
+</html>

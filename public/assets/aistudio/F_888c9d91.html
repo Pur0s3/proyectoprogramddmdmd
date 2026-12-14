@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumnos - RubriClass</title>
+    <link rel="stylesheet" href="css/F.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🎓</div>
+                <h1>RubriClass</h1>
+            </div>
+
+            <nav>
+                <a href="Index.html" class="menu"><span>⌂</span>Inicio</a>
+                <a href="CRC.html" class="menu"><span>⊕</span>Crear rúbrica</a>
+                <a href="ER.html" class="menu"><span>✓</span>Evaluar</a>
+                <a href="MyR.html" class="menu"><span>▥</span>Resultados</a>
+                <a href="F.html" class="menu activo"><span>♟</span>Alumnos</a>
+            </nav>
+
+            <div class="decoracion">🎓</div>
+        </aside>
+
+        <main class="contenido">
+            <header class="encabezado">
+                <div>
+                    <h2>Alumnos</h2>
+                    <p>Agrega alumnos y consulta el promedio actual del grupo.</p>
+                </div>
+            </header>
+
+            <section class="panel-agregar">
+                <div class="titulo-panel">
+                    <div>
+                        <h3>Agregar alumno</h3>
+                        <p>Ingresa los datos del alumno para añadirlo a la lista.</p>
+                    </div>
+                </div>
+
+                <form id="formularioAlumno">
+                    <div class="campos">
+                        <div class="campo">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" placeholder="Nombre del alumno" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="apellidos">Apellidos</label>
+                            <input type="text" id="apellidos" placeholder="Apellidos del alumno" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="calificacion">Calificación</label>
+                            <input type="number" id="calificacion" placeholder="0 - 10" min="0" max="10" step="0.1" required>
+                        </div>
+
+                        <button type="submit" class="btn-agregar">+ Agregar alumno</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="resumen">
+                <div class="tarjeta">
+                    <div class="icono">♟</div>
+                    <div>
+                        <span>Total de alumnos</span>
+                        <strong id="totalAlumnos">0</strong>
+                    </div>
+                </div>
+
+                <div class="tarjeta promedio">
+                    <div class="icono">★</div>
+                    <div>
+                        <span>Promedio actual</span>
+                        <strong id="promedioActual">0.0</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="lista-alumnos">
+                <div class="titulo-lista">
+                    <div>
+                        <h3>Lista de alumnos</h3>
+                        <p>Los alumnos agregados aparecerán automáticamente aquí.</p>
+                    </div>
+
+                    <div class="buscador">
+                        <span>⌕</span>
+                        <input type="text" id="buscador" placeholder="Buscar alumno...">
+                    </div>
+                </div>
+
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre</th>
+                                <th>Apellidos</th>
+                                <th>Calificación</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaAlumnos"></tbody>
+                    </table>
+                </div>
+
+                <div class="sin-alumnos" id="sinAlumnos">
+                    <span>♟</span>
+                    <p>No hay alumnos registrados.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/F.js"></script>
+</body>
+</html>

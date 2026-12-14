@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crear rúbrica - RubriClass</title>
+    <link rel="stylesheet" href="css/crc.css">
+</head>
+<body>
+<div class="app">
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon">🎓</div>
+            <h1>RubriClass</h1>
+        </div>
+        <nav>
+            <a href="index.html" class="menu">
+                <span>⌂</span>
+                Inicio
+            </a>
+            <a href="CRC.html" class="menu activo">
+                <span>⊕</span>
+                Crear rúbrica
+            </a>
+            <a href="ER.html" class="menu">
+                <span>✓</span>
+                Evaluar
+            </a>
+            <a href="MyR.html" class="menu">
+                <span>▥</span>
+                Resultados
+            </a>
+            <a href="F.html" class="menu">
+                <span>♟</span>
+                Alumnos
+            </a>
+        </nav>
+        <div class="decoracion">
+            🎓
+        </div>
+    </aside>
+    <main class="contenido">
+        <header class="encabezado">
+            <div>
+                <h2>Crear rúbrica</h2>
+                <p>
+                    Crea y personaliza tu propia rúbrica.
+                </p>
+            </div>
+            <button class="btn-guardar" onclick="guardarRubrica()">
+                ✓ &nbsp; Guardar rúbrica
+            </button>
+        </header>
+        <section class="tarjeta">
+            <div class="titulo-seccion">
+                <span>▣</span>
+                Información de la rúbrica
+            </div>
+            <div class="formulario">
+                <div class="campo">
+                    <label for="titulo">
+                        Título de la rúbrica
+                    </label>
+                    <input
+                        type="text"
+                        id="titulo"
+                        placeholder="Ej. Evaluación de proyecto"
+                    >
+                </div>
+                <div class="campo">
+                    <label for="materia">
+                        Materia
+                    </label>
+                    <select id="materia">
+                        <option value="">
+                            Selecciona una materia
+                        </option>
+                        <option>Español</option>
+                        <option>Matemáticas</option>
+                        <option>Programación</option>
+                        <option>Inglés</option>
+                        <option>Historia</option>
+                        <option>Ciencias</option>
+                        <option>Otra</option>
+                    </select>
+                </div>
+                <div class="campo campo-completo">
+                    <label for="descripcion">
+                        Información / descripción
+                    </label>
+                    <textarea
+                        id="descripcion"
+                        placeholder="Escribe aquí la información de la actividad..."
+                    ></textarea>
+                </div>
+            </div>
+        </section>
+        <section class="tarjeta">
+            <div class="titulo-seccion">
+                <span>⚙</span>
+                Configuración de la rúbrica
+            </div>
+            <div class="configuracion">
+                <div class="config-box">
+                    <label for="cantidadCriterios">
+                        Número de criterios
+                    </label>
+                    <input
+                        type="number"
+                        id="cantidadCriterios"
+                        value="4"
+                        min="1"
+                        max="20"
+                    >
+                    <small>
+                        Cada criterio será una fila.
+                    </small>
+                </div>
+                <div class="config-box">
+                    <label for="cantidadNiveles">
+                        Número de niveles
+                    </label>
+                    <input
+                        type="number"
+                        id="cantidadNiveles"
+                        value="4"
+                        min="1"
+                        max="8"
+                    >
+                    <small>
+                        Cada nivel será una columna.
+                    </small>
+                </div>
+                <button
+                    class="btn-generar"
+                    onclick="generarRubrica()"
+                >
+                    ✨ Generar rúbrica
+                </button>
+            </div>
+        </section>
+        <section class="tarjeta">
+            <div class="titulo-seccion">
+                <span>★</span>
+                Niveles de evaluación
+            </div>
+            <p class="ayuda">
+                Escribe el nombre y los puntos de cada nivel.
+            </p>
+            <div id="niveles" class="niveles">
+            </div>
+        </section>
+        <section class="tarjeta">
+            <div class="titulo-tabla">
+                <div>
+                    <div class="titulo-seccion">
+                        <span>▦</span>
+                        Vista previa de la rúbrica
+                    </div>
+                    <p class="ayuda">
+                        Haz clic en los textos para modificarlos.
+                    </p>
+                </div>
+                <button
+                    class="btn-agregar"
+                    onclick="agregarCriterio()"
+                >
+                    + Agregar criterio
+                </button>
+            </div>
+            <div class="tabla-container">
+                <table id="tablaRubrica">
+                    <thead>
+                        <tr id="encabezadoTabla">
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoTabla">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section class="total">
+            <div>
+                <strong>
+                    Puntuación máxima:
+                </strong>
+                <span id="puntosTotales">
+                    16
+                </span>
+                puntos
+            </div>
+            <div class="icono-total">
+                ★
+            </div>
+        </section>
+        <div class="acciones-finales">
+
+            <button
+                class="btn-cancelar"
+                onclick="limpiarRubrica()">
+                🗑 Limpiar
+            </button>
+            <button
+                class="btn-guardar grande"
+                onclick="guardarRubrica()">
+                ✓ &nbsp; Guardar rúbrica
+            </button>
+        </div>
+    </main>
+</div>
+<script src="js/crc.js"></script>
+</body>
+</html>

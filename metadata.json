@@ -1,0 +1,8 @@
+{
+  "name": "RubriClass",
+  "description": "Plataforma educativa para crear rúbricas personalizadas, evaluar actividades, consultar resultados y gestionar alumnos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

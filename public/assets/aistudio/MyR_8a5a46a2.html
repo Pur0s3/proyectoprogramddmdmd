@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultados - RubriClass</title>
+    <link rel="stylesheet" href="css/MyR.css">
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🎓</div>
+                <h1>RubriClass</h1>
+            </div>
+
+            <nav>
+                <a href="Index.html" class="menu"><span>⌂</span>Inicio</a>
+                <a href="CRC.html" class="menu"><span>⊕</span>Crear rúbrica</a>
+                <a href="ER.html" class="menu"><span>✓</span>Evaluar</a>
+                <a href="MyR.html" class="menu activo"><span>▥</span>Resultados</a>
+                <a href="F.html" class="menu"><span>♟</span>Alumnos</a>
+            </nav>
+
+            <div class="decoracion">🎓</div>
+        </aside>
+
+        <main class="contenido">
+            <header class="encabezado">
+                <div>
+                    <h2>Resultados</h2>
+                    <p>Consulta y revisa las evaluaciones realizadas.</p>
+                </div>
+            </header>
+
+            <section class="estadisticas">
+                <div class="tarjeta">
+                    <div class="icono">♟</div>
+                    <div>
+                        <span>Alumnos</span>
+                        <strong id="totalAlumnos">28</strong>
+                    </div>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="icono">✓</div>
+                    <div>
+                        <span>Evaluaciones</span>
+                        <strong id="totalEvaluaciones">24</strong>
+                    </div>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="icono">★</div>
+                    <div>
+                        <span>Promedio</span>
+                        <strong id="promedio">8.6</strong>
+                    </div>
+                </div>
+
+                <div class="tarjeta">
+                    <div class="icono">↗</div>
+                    <div>
+                        <span>Aprobados</span>
+                        <strong id="aprobados">21</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="resultados">
+                <div class="titulo-seccion">
+                    <div>
+                        <h3>Evaluaciones realizadas</h3>
+                        <p>Consulta los resultados de cada alumno.</p>
+                    </div>
+                </div>
+
+                <div class="filtros">
+                    <div class="buscador">
+                        <span>⌕</span>
+                        <input type="text" id="buscador" placeholder="Buscar alumno...">
+                    </div>
+
+                    <select id="filtroRubrica">
+                        <option value="todas">Todas las rúbricas</option>
+                        <option value="Página web">Página web</option>
+                        <option value="Proyecto Java">Proyecto Java</option>
+                        <option value="Exposición">Exposición</option>
+                    </select>
+
+                    <select id="filtroEstado">
+                        <option value="todos">Todos los estados</option>
+                        <option value="Aprobado">Aprobado</option>
+                        <option value="Reprobado">Reprobado</option>
+                    </select>
+                </div>
+
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Alumno</th>
+                                <th>Rúbrica</th>
+                                <th>Fecha</th>
+                                <th>Puntos</th>
+                                <th>Calificación</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaResultados">
+                            <tr data-rubrica="Página web" data-estado="Aprobado">
+                                <td>
+                                    <div class="alumno">
+                                        <div class="avatar">JP</div>
+                                        <span>Juan Pérez</span>
+                                    </div>
+                                </td>
+                                <td>Página web</td>
+                                <td>14/12/2026</td>
+                                <td>23 / 25</td>
+                                <td class="calificacion">9.2</td>
+                                <td><span class="estado aprobado">Aprobado</span></td>
+                                <td><button class="btn-ver" onclick="verResultado(0)">Ver</button></td>
+                            </tr>
+
+                            <tr data-rubrica="Página web" data-estado="Aprobado">
+                                <td>
+                                    <div class="alumno">
+                                        <div class="avatar">AL</div>
+                                        <span>Ana López</span>
+                                    </div>
+                                </td>
+                                <td>Página web</td>
+                                <td>14/12/2026</td>
+                                <td>21 / 25</td>
+                                <td class="calificacion">8.4</td>
+                                <td><span class="estado aprobado">Aprobado</span></td>
+                                <td><button class="btn-ver" onclick="verResultado(1)">Ver</button></td>
+                            </tr>
+
+                            <tr data-rubrica="Proyecto Java" data-estado="Aprobado">
+                                <td>
+                                    <div class="alumno">
+                                        <div class="avatar">LG</div>
+                                        <span>Luis García</span>
+                                    </div>
+                                </td>
+                                <td>Proyecto Java</td>
+                                <td>13/12/2026</td>
+                                <td>18 / 20</td>
+                                <td class="calificacion">9.0</td>
+                                <td><span class="estado aprobado">Aprobado</span></td>
+                                <td><button class="btn-ver" onclick="verResultado(2)">Ver</button></td>
+                            </tr>
+
+                            <tr data-rubrica="Exposición" data-estado="Reprobado">
+                                <td>
+                                    <div class="alumno">
+                                        <div class="avatar">CM</div>
+                                        <span>Carlos Martínez</span>
+                                    </div>
+                                </td>
+                                <td>Exposición</td>
+                                <td>12/12/2026</td>
+                                <td>13 / 25</td>
+                                <td class="calificacion">5.2</td>
+                                <td><span class="estado reprobado">Reprobado</span></td>
+                                <td><button class="btn-ver" onclick="verResultado(3)">Ver</button></td>
+                            </tr>
+
+                            <tr data-rubrica="Página web" data-estado="Aprobado">
+                                <td>
+                                    <div class="alumno">
+                                        <div class="avatar">MR</div>
+                                        <span>María Ramírez</span>
+                                    </div>
+                                </td>
+                                <td>Página web</td>
+                                <td>11/12/2026</td>
+                                <td>24 / 25</td>
+                                <td class="calificacion">9.6</td>
+                                <td><span class="estado aprobado">Aprobado</span></td>
+                                <td><button class="btn-ver" onclick="verResultado(4)">Ver</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="sin-resultados" id="sinResultados">
+                    <span>⌕</span>
+                    <p>No se encontraron resultados.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-contenido">
+            <button class="cerrar" onclick="cerrarModal()">×</button>
+
+            <div class="modal-titulo">
+                <span class="etiqueta">DETALLE DE EVALUACIÓN</span>
+                <h3 id="modalAlumno">Juan Pérez</h3>
+                <p id="modalRubrica">Página web</p>
+            </div>
+
+            <div class="detalle-info">
+                <div>
+                    <span>Fecha</span>
+                    <strong id="modalFecha">14/12/2026</strong>
+                </div>
+                <div>
+                    <span>Puntuación</span>
+                    <strong id="modalPuntos">23 / 25</strong>
+                </div>
+                <div>
+                    <span>Calificación</span>
+                    <strong id="modalCalificacion">9.2</strong>
+                </div>
+            </div>
+
+            <div class="criterios">
+                <h4>Resultados por criterio</h4>
+
+                <div class="criterio">
+                    <span>Contenido</span>
+                    <strong id="contenidoPuntos">5 / 5</strong>
+                </div>
+
+                <div class="criterio">
+                    <span>Organización</span>
+                    <strong id="organizacionPuntos">4 / 5</strong>
+                </div>
+
+                <div class="criterio">
+                    <span>Presentación</span>
+                    <strong id="presentacionPuntos">5 / 5</strong>
+                </div>
+
+                <div class="criterio">
+                    <span>Creatividad</span>
+                    <strong id="creatividadPuntos">4 / 5</strong>
+                </div>
+            </div>
+
+            <div class="comentarios">
+                <h4>Comentarios</h4>
+                <p id="modalComentarios">El proyecto presenta buena organización y creatividad.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/MyR.js"></script>
+</body>
+</html>
